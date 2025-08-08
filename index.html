@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mnada Spesho</title>
+    <!-- Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth; /* Added for smooth scrolling */
+        }
+        /* Custom CSS for the fade-in-out slider effect */
+        .slider-image {
+            transition: opacity 1s ease-in-out;
+        }
+        .hidden-slide {
+            opacity: 0;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+        }
+        .active-slide {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- App Bar -->
+    <nav class="bg-white text-gray-800 p-4 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <!-- Logo and Site Title -->
+            <div class="flex items-center space-x-2">
+                <!-- Image Logo -->
+                <img src="images/pic 4.jpeg" alt="Mnada Spesho Logo" class="h-10 w-30 rounded-lg">
+            </div>
+            <div class="flex items-center space-x-6">
+                <input type="text" placeholder="What are you looking for?" class="hidden lg:block px-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                <button class="hidden md:block">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                </button>
+                <a href="#" class="hidden md:block font-semibold hover:text-orange-500 transition-colors duration-300">Login</a>
+                <button class="bg-orange-600 text-white font-bold py-2 px-4 rounded-full shadow-md hover:bg-orange-700 transition-colors duration-300">Sign up</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto p-4 sm:p-8">
+
+        <!-- Hero Section -->
+        <section class="flex flex-col lg:flex-row bg-white rounded-xl shadow-lg p-8 my-8 items-center lg:items-start">
+            <div class="lg:w-1/2">
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-4 leading-tight">Your One-Stop <br> Bidding site</h2>
+                <p class="text-gray-600 mb-6 text-lg">
+                    Welcome to Mnada Spesho, a place where you can buy everything for your price. Save every day!
+                </p>
+                <!-- Shop Now button now scrolls to hot auctions section -->
+                <a href="#hot-auctions" class="bg-orange-600 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-orange-700 transition-colors duration-300">
+                    Shop Now
+                </a>
+            </div>
+            <!-- Hero section image slider -->
+            <div id="hero-image-slider" class="relative w-full lg:w-1/2 mt-8 lg:mt-0 lg:pl-12 rounded-xl overflow-hidden shadow-2xl h-64 lg:h-80">
+                <img id="hero-slide-1" src="images/WhatsApp Image 2025-08-08 at 15.46.27.jpeg" alt="Featured Electronic Products" class="hero-slider-image w-full h-full object-cover active-slide" onerror="this.onerror=null; this.src='https://placehold.co/800x600/F97316/FFFFFF?text=Product+1'">
+                <img id="hero-slide-2" src="images/pic2.jpeg" alt="Another featured product" class="hero-slider-image w-full h-full object-cover hidden-slide" onerror="this.onerror=null; this.src='https://placehold.co/800x600/F97316/FFFFFF?text=Product+2'">
+                <img id="hero-slide-3" src="images/pic3.jpeg" alt="Third featured product" class="hero-slider-image w-full h-full object-cover hidden-slide" onerror="this.onerror=null; this.src='https://placehold.co/800x600/F97316/FFFFFF?text=Product+3'">
+                <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
+                    <button data-slide="1" class="hero-indicator w-3 h-3 rounded-full bg-white transition-colors duration-300"></button>
+                    <button data-slide="2" class="hero-indicator w-3 h-3 rounded-full bg-white bg-opacity-50 transition-colors duration-300"></button>
+                    <button data-slide="3" class="hero-indicator w-3 h-3 rounded-full bg-white bg-opacity-50 transition-colors duration-300"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Categories -->
+        <section class="overflow-x-auto whitespace-nowrap py-4 -mx-4 px-4 sm:p-0 sm:mx-0 bg-white rounded-xl shadow-lg my-8">
+            <div class="flex space-x-4 p-4">
+                <button class="text-gray-800 font-semibold px-6 py-2 hover:text-orange-600 transition-colors duration-300">All Categories</button>
+                <button class="text-gray-800 font-semibold px-6 py-2 hover:text-orange-600 transition-colors duration-300">Products</button>
+                <button class="text-gray-800 font-semibold px-6 py-2 hover:text-orange-600 transition-colors duration-300">Blog</button>
+                <button class="text-gray-800 font-semibold px-6 py-2 hover:text-orange-600 transition-colors duration-300">Contact</button>
+            </div>
+        </section>
+
+        <!-- Image Slider -->
+        <section id="main-image-slider" class="relative w-full rounded-xl overflow-hidden shadow-lg my-8 h-48 sm:h-72 lg:h-96">
+            <div class="absolute inset-0">
+                <img id="slide-1" src="images/pic5.jpeg" alt="Slide 1" class="main-slider-image w-full h-full object-cover active-slide">
+                <img id="slide-2" src="images/pic6.jpeg" alt="Slide 2" class="main-slider-image w-full h-full object-cover hidden-slide">
+                <img id="slide-3" src="images/pic7.jpeg" alt="Slide 3" class="main-slider-image w-full h-full object-cover hidden-slide">
+            </div>
+            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
+                <button data-slide="1" class="main-indicator w-3 h-3 rounded-full bg-white transition-colors duration-300"></button>
+                <button data-slide="2" class="main-indicator w-3 h-3 rounded-full bg-white bg-opacity-50 transition-colors duration-300"></button>
+                <button data-slide="3" class="main-indicator w-3 h-3 rounded-full bg-white bg-opacity-50 transition-colors duration-300"></button>
+            </div>
+        </section>
+
+        <!-- Hot Auctions Section -->
+        <section id="hot-auctions">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 mt-12">Hot Auctions</h2>
+            <div id="hot-auctions-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Hot auction product cards will be inserted here by JavaScript -->
+            </div>
+        </section>
+
+        <section>
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 mt-12">New Auctions</h2>
+            <div id="new-auctions-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- New auction product cards will be inserted here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Original Product List -->
+        <section>
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 mt-12">Current Auctions</h2>
+            <div id="current-auctions-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Current auction product cards will be inserted here by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Bidding Modal -->
+    <div id="bid-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-xl shadow-2xl p-8 w-full max-w-md transform scale-100 transition-transform duration-300">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-gray-800">Place Your Bid</h2>
+                <button id="close-modal-btn" class="text-gray-500 hover:text-gray-800 text-3xl font-bold">&times;</button>
+            </div>
+            <div class="flex flex-col items-center mb-6">
+                <img id="modal-product-image" src="images/pic8.jpeg" alt="Product Image" class="w-48 h-36 object-cover rounded-lg mb-4">
+                <h3 id="modal-product-name" class="text-xl font-semibold text-gray-900"></h3>
+            </div>
+            <div class="text-center mb-6">
+                <p class="text-gray-600 text-lg">Current Bid: <span id="modal-current-bid" class="font-extrabold text-orange-600"></span></p>
+                <p class="text-sm font-medium text-gray-500">Time Left: <span id="modal-countdown" class="font-bold"></span></p>
+            </div>
+            <div class="mb-6">
+                <label for="bid-amount" class="block text-gray-700 font-bold mb-2">Your Bid Amount</label>
+                <input type="number" id="bid-amount" class="w-full px-4 py-3 border border-gray-300 rounded-lg text-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-500">
+            </div>
+            <p id="modal-message" class="text-center mb-4"></p>
+            <p id="modal-error" class="text-red-500 text-center mb-4"></p>
+            <button id="place-bid-btn" class="w-full bg-orange-600 text-white font-bold py-3 rounded-lg hover:bg-orange-700 transition-colors duration-300 transform hover:scale-105 shadow-lg">
+                Confirm Bid
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Hard-coded product data
+            let products = [
+                {
+                    id: 'prod_1',
+                    name: 'Electric kittle',
+                    description: 'A classic, well-preserved electric kittle 2000watts',
+                    imageUrl: 'images/pic12.jpeg?text=Briefcase',
+                    currentBid: 50,
+                    startingBid: 50,
+                    auctionEndDate: new Date(Date.now() + 1000 * 60 * 60 * 24 * 3).getTime(),
+                },
+                {
+                    id: 'prod_2',
+                    name: 'Nokia kitochi',
+                    description: 'Brand new nokia kitochi',
+                    imageUrl: 'images/pic5.jpeg?text=Clock',
+                    currentBid: 250,
+                    startingBid: 250,
+                    auctionEndDate: new Date(Date.now() + 1000 * 60 * 60 * 48).getTime(),
+                },
+                {
+                    id: 'prod_3',
+                    name: 'LED light',
+                    description: 'Modern light for your home',
+                    imageUrl: 'images/pic9.jpeg?text=Stamps',
+                    currentBid: 100,
+                    startingBid: 100,
+                    auctionEndDate: new Date(Date.now() + 1000 * 60 * 60 * 72).getTime(),
+                },
+                {
+                    id: 'prod_4',
+                    name: 'Nokia Smart',
+                    description: 'Brand new 4g smartphone from nokia',
+                    imageUrl: 'images/pic6.jpeg?text=Record+Player',
+                    currentBid: 75,
+                    startingBid: 75,
+                    auctionEndDate: new Date(Date.now() + 1000 * 60 * 60 * 24).getTime(),
+                },
+            ];
+
+            // Get references to the new and old product list containers
+            const hotAuctionsListElement = document.getElementById('hot-auctions-list');
+            const newAuctionsListElement = document.getElementById('new-auctions-list');
+            const currentAuctionsListElement = document.getElementById('current-auctions-list');
+
+            const bidModal = document.getElementById('bid-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const placeBidBtn = document.getElementById('place-bid-btn');
+            const bidAmountInput = document.getElementById('bid-amount');
+            const modalMessage = document.getElementById('modal-message');
+            const modalError = document.getElementById('modal-error');
+            
+            let selectedProduct = null;
+
+            // Function to format the countdown time
+            const getFormattedTime = (time) => {
+                if (time < 0) return '00h 00m 00s';
+                const hours = Math.floor(time / (1000 * 60 * 60));
+                const minutes = Math.floor((time % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((time % (1000 * 60)) / 1000);
+                return `${hours.toString().padStart(2, '0')}h ${minutes.toString().padStart(2, '0')}m ${seconds.toString().padStart(2, '0')}s`;
+            };
+
+            // Function to render product cards in a specific container
+            const renderProducts = (productsToRender, containerElement) => {
+                containerElement.innerHTML = '';
+                productsToRender.forEach(product => {
+                    const card = document.createElement('div');
+                    card.className = "bg-white rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden";
+                    card.innerHTML = `
+                        <img src="${product.imageUrl}" alt="${product.name}" class="w-full h-56 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x300/F97316/FFFFFF?text=${product.name.replace(/\s/g, '+')}'">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">${product.name}</h3>
+                            <p class="text-gray-600 mb-4 text-sm">${product.description}</p>
+                            <div class="flex justify-between items-center mb-4">
+                                <div>
+                                    <div class="text-lg font-medium text-gray-700">
+                                        Current Bid: <span class="font-extrabold text-orange-600">Tsh <span id="bid-${product.id}">${product.currentBid.toFixed(2)}</span></span>
+                                    </div>
+                                    <div class="text-sm font-medium text-gray-500">
+                                        Time Left: <span class="font-bold" id="countdown-${product.id}"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button data-product-id="${product.id}" class="place-bid-btn w-full text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 transform hover:scale-105 shadow-md bg-orange-600 hover:bg-orange-700">
+                                Place Bid
+                            </button>
+                        </div>
+                    `;
+                    containerElement.appendChild(card);
+                });
+            };
+
+            // Function to update countdown timers and check for auction end
+            const updateTimers = () => {
+                products.forEach(product => {
+                    const countdownElement = document.getElementById(`countdown-${product.id}`);
+                    const placeBidButton = document.querySelector(`[data-product-id="${product.id}"]`);
+                    if (countdownElement && placeBidButton) {
+                        const timeLeft = product.auctionEndDate - Date.now();
+                        const isAuctionEnded = timeLeft < 0;
+
+                        countdownElement.textContent = isAuctionEnded ? 'Auction Ended' : getFormattedTime(timeLeft);
+                        
+                        if (isAuctionEnded) {
+                            placeBidButton.disabled = true;
+                            placeBidButton.textContent = 'Auction Ended';
+                            placeBidButton.classList.remove('bg-orange-600', 'hover:bg-orange-700');
+                            placeBidButton.classList.add('bg-gray-400', 'cursor-not-allowed');
+                        } else {
+                            placeBidButton.disabled = false;
+                            placeBidButton.textContent = 'Place Bid';
+                            placeBidButton.classList.remove('bg-gray-400', 'cursor-not-allowed');
+                            placeBidButton.classList.add('bg-orange-600', 'hover:bg-orange-700');
+                        }
+                    }
+                });
+            };
+
+            // Event listener for opening the modal. Event delegation is used here for efficiency.
+            document.addEventListener('click', (e) => {
+                const button = e.target.closest('.place-bid-btn');
+                if (button) {
+                    const productId = button.dataset.productId;
+                    selectedProduct = products.find(p => p.id === productId);
+
+                    if (selectedProduct) {
+                        // Set modal content
+                        document.getElementById('modal-product-image').src = selectedProduct.imageUrl;
+                        document.getElementById('modal-product-name').textContent = selectedProduct.name;
+                        document.getElementById('modal-current-bid').textContent = `Tsh ${selectedProduct.currentBid.toFixed(2)}`;
+                        bidAmountInput.value = (selectedProduct.currentBid + 1).toFixed(2);
+
+                        // Clear messages
+                        modalMessage.textContent = '';
+                        modalError.textContent = '';
+
+                        // Show modal
+                        bidModal.classList.remove('hidden');
+
+                        // Update modal timer
+                        const updateModalTimer = () => {
+                            const timeLeft = selectedProduct.auctionEndDate - Date.now();
+                            document.getElementById('modal-countdown').textContent = getFormattedTime(timeLeft);
+                            if (timeLeft < 0) {
+                                document.getElementById('place-bid-btn').disabled = true;
+                                document.getElementById('place-bid-btn').textContent = 'Auction Ended';
+                                document.getElementById('place-bid-btn').classList.remove('bg-orange-600', 'hover:bg-orange-700');
+                                document.getElementById('place-bid-btn').classList.add('bg-gray-400', 'cursor-not-allowed');
+                            } else {
+                                document.getElementById('place-bid-btn').disabled = false;
+                                document.getElementById('place-bid-btn').textContent = 'Confirm Bid';
+                                document.getElementById('place-bid-btn').classList.remove('bg-gray-400', 'cursor-not-allowed');
+                                document.getElementById('place-bid-btn').classList.add('bg-orange-600', 'hover:bg-orange-700');
+                            }
+                        };
+
+                        // Interval for modal timer
+                        const modalTimerInterval = setInterval(updateModalTimer, 1000);
+                        bidModal.dataset.interval = modalTimerInterval;
+                    }
+                }
+            });
+
+            // Event listener for closing the modal
+            closeModalBtn.addEventListener('click', () => {
+                bidModal.classList.add('hidden');
+                // Clear the modal timer interval
+                if (bidModal.dataset.interval) {
+                    clearInterval(parseInt(bidModal.dataset.interval));
+                    bidModal.dataset.interval = '';
+                }
+            });
+
+            // Event listener for placing a bid
+            placeBidBtn.addEventListener('click', () => {
+                const newBid = parseFloat(bidAmountInput.value);
+
+                if (isNaN(newBid) || newBid <= selectedProduct.currentBid) {
+                    modalError.textContent = 'Your bid must be higher than the current bid.';
+                    modalMessage.textContent = '';
+                    return;
+                }
+                
+                if (Date.now() > selectedProduct.auctionEndDate) {
+                     modalError.textContent = 'Auction has already ended.';
+                     modalMessage.textContent = '';
+                     return;
+                }
+
+                selectedProduct.currentBid = newBid;
+                // Update the bid amount in all places it is displayed
+                document.querySelectorAll(`#bid-${selectedProduct.id}`).forEach(el => el.textContent = newBid.toFixed(2));
+                document.getElementById('modal-current-bid').textContent = `Tsh ${newBid.toFixed(2)}`;
+
+                modalError.textContent = '';
+                modalMessage.textContent = `Bid of Tsh ${newBid.toFixed(2)} placed successfully!`;
+
+                setTimeout(() => {
+                    bidModal.classList.add('hidden');
+                    // Clear the modal timer interval
+                    if (bidModal.dataset.interval) {
+                        clearInterval(parseInt(bidModal.dataset.interval));
+                        bidModal.dataset.interval = '';
+                    }
+                }, 1500);
+            });
+
+            // Simulate other users bidding
+            setInterval(() => {
+                const activeProducts = products.filter(p => p.auctionEndDate > Date.now());
+                if (activeProducts.length === 0) return;
+
+                const randomIndex = Math.floor(Math.random() * activeProducts.length);
+                const productToBid = activeProducts[randomIndex];
+                
+                const newBid = productToBid.currentBid + Math.floor(Math.random() * 20) + 1;
+                productToBid.currentBid = newBid;
+
+                // Update all bid elements for this product
+                document.querySelectorAll(`#bid-${productToBid.id}`).forEach(el => {
+                    if(el) {
+                       el.textContent = newBid.toFixed(2);
+                    }
+                });
+            }, 5000);
+
+            // Function to handle image sliders
+            const setupSlider = (sliderClassName, indicatorClassName) => {
+                const slides = document.querySelectorAll(`.${sliderClassName}`);
+                const indicators = document.querySelectorAll(`.${indicatorClassName}`);
+                let currentSlide = 0;
+            
+                const updateSlider = () => {
+                    slides.forEach((slide, index) => {
+                        slide.classList.remove('active-slide', 'hidden-slide');
+                        if (index === currentSlide) {
+                            slide.classList.add('active-slide');
+                        } else {
+                            slide.classList.add('hidden-slide');
+                        }
+                    });
+            
+                    indicators.forEach((indicator, index) => {
+                        if (index === currentSlide) {
+                            indicator.classList.remove('bg-opacity-50');
+                        } else {
+                            indicator.classList.add('bg-opacity-50');
+                        }
+                    });
+                };
+            
+                const nextSlide = () => {
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    updateSlider();
+                };
+            
+                // Auto slide every 5 seconds
+                setInterval(nextSlide, 5000);
+                
+                // Manual slide indicators
+                indicators.forEach(indicator => {
+                    indicator.addEventListener('click', () => {
+                        currentSlide = parseInt(indicator.dataset.slide) - 1;
+                        updateSlider();
+                    });
+                });
+            };
+
+            // Initial render and timer setup
+            renderProducts(products, hotAuctionsListElement);
+            renderProducts(products, newAuctionsListElement);
+            renderProducts(products, currentAuctionsListElement);
+            setInterval(updateTimers, 1000);
+            
+            // Setup both sliders
+            setupSlider('hero-slider-image', 'hero-indicator');
+            setupSlider('main-slider-image', 'main-indicator');
+        });
+    </script>
+</body>
+</html>
